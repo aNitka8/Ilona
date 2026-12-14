@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakład Fryzjerski Pod Złotymi Nożycami</title>
+<meta name="claude:search" content="Strona tradycyjnego, rodzinnego zakładu fryzjerskiego męskiego. Zawiera historię zakładu, cennik usług, godziny otwarcia i adres. Spokojny, dawny styl: ciemna zieleń, mosiądz, papier, antykwa. Przykładowa strona wizytówka, barber shop retro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Układ: wąska kolumna jak karta z dawnego szyldu; po lewej słupek fryzjerski, po prawej treść. */
+:root {
+  --bg: #f1ead9;          /* papier */
+  --bg-2: #e7dec8;        /* papier, ciemniejszy pas */
+  --fg: #1f2a22;          /* tusz o zielonym tonie */
+  --muted: #5b6256;
+  --green: #234233;       /* butelkowa zieleń */
+  --on-green: #efe6cf;
+  --brass: #9a7425;       /* mosiądz */
+  --brass-soft: #b88f3a;
+  --rule: #b9ab88;
+  --red: #8d2b25;
+  --blue: #22384f;
+  --font-display: "Old Standard TT", "Times New Roman", Georgia, serif;
+  --font-body: "Cormorant Garamond", Garamond, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17201a; --bg-2: #1d2921; --fg: #e9e0c9; --muted: #a9a58f;
+    --green: #0f1813; --on-green: #efe6cf; --brass: #c9a24d; --brass-soft: #d8b565;
+    --rule: #45503f; --red: #b6443a; --blue: #3b5a7d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17201a; --bg-2: #1d2921; --fg: #e9e0c9; --muted: #a9a58f;
+  --green: #0f1813; --on-green: #efe6cf; --brass: #c9a24d; --brass-soft: #d8b565;
+  --rule: #45503f; --red: #b6443a; --blue: #3b5a7d; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1.25rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  margin: 0;
+}
+.wrap { max-width: 62rem; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.12; }
+p { margin: 0 0 1em; max-width: 36em; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.eyebrow { font-family: var(--font-body); font-size: 0.95rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+
+/* Pasek górny */
+.top { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); font-size: 1rem; }
+.top .mark { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.04em; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.top nav a { text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.top nav a:hover { color: var(--brass); }
+
+/* Początek */
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4rem); padding: clamp(2rem, 6vw, 4.5rem) 0; align-items: stretch; }
+.pole { width: 54px; display: flex; flex-direction: column; align-items: stretch; }
+.pole .cap { height: 18px; background: linear-gradient(90deg, var(--brass), var(--brass-soft), var(--brass)); border-radius: 9px 9px 3px 3px; }
+.pole .cap.bottom { border-radius: 3px 3px 9px 9px; }
+.pole .tube { flex: 1; min-height: 280px; border-inline: 3px solid var(--brass);
+  background: repeating-linear-gradient(-45deg, var(--red) 0 14px, #f4efe2 14px 28px, var(--blue) 28px 42px, #f4efe2 42px 56px);
+  background-size: 80px 80px; animation: turn 9s linear infinite; }
+@keyframes turn { to { background-position: 0 80px; } }
+.hero h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); letter-spacing: -0.01em; margin: 0.6rem 0 1.2rem; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--brass); }
+.lead { font-size: 1.45rem; font-style: italic; color: var(--muted); }
+.since { display: inline-block; margin-top: 0.5rem; padding: 0.35rem 0.9rem; border: 1px solid var(--brass); color: var(--brass); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; font-weight: 600; }
+
+/* Sekcje */
+section { padding: clamp(2.2rem, 5vw, 3.8rem) 0; border-top: 1px solid var(--rule); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3.5rem); }
+.cols > * { min-width: 0; }
+section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-top: 0.4rem; }
+
+/* O nas */
+.about p:first-letter { }
+.sign { font-family: var(--font-display); font-style: italic; color: var(--brass); font-size: 1.2rem; margin-top: 1.4rem; }
+
+/* Cennik */
+.board { background: var(--green); color: var(--on-green); padding: clamp(1.25rem, 4vw, 2.5rem); border: 3px double var(--brass-soft); }
+.board h3 { font-size: 1rem; letter-spacing: 0.22em; text-transform: uppercase; font-family: var(--font-body); font-weight: 600; color: var(--brass-soft); margin: 1.6rem 0 0.4rem; }
+.board h3:first-child { margin-top: 0; }
+.row { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0; }
+.row .name { font-family: var(--font-display); font-size: 1.15rem; }
+.row .dots { flex: 1; min-width: 1rem; border-bottom: 2px dotted rgba(239, 230, 207, 0.4); transform: translateY(-0.28em); }
+.row .price { font-family: var(--font-display); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row .note { display: block; font-size: 1rem; font-style: italic; opacity: 0.8; font-family: var(--font-body); }
+.foot-note { font-size: 1rem; color: var(--muted); font-style: italic; margin-top: 1rem; }
+
+/* Godziny */
+.hours { width: 100%; border-collapse: collapse; max-width: 30rem; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.hours td { text-align: right; font-family: var(--font-display); }
+.hours tr.today th, .hours tr.today td { color: var(--brass); font-weight: 700; }
+.hours tr.closed td { font-style: italic; color: var(--muted); font-family: var(--font-body); }
+.status { margin-top: 1rem; font-style: italic; color: var(--muted); }
+
+/* Zasady */
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; max-width: 36em; }
+.rules li { padding-left: 1.6rem; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.7rem; border-top: 2px solid var(--brass); }
+.rules strong { font-family: var(--font-display); font-weight: 700; }
+
+/* Kontakt */
+.contact { background: var(--bg-2); }
+.contact .big { font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; margin: 0.2rem 0; }
+.contact address { font-style: normal; }
+.copy { font: inherit; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; background: none; color: var(--brass); border: 1px solid var(--brass); padding: 0.3rem 0.8rem; cursor: pointer; margin-top: 0.6rem; }
+.copy:hover { background: var(--brass); color: var(--bg); }
+
+footer { padding: 1.6rem 0 2.4rem; font-size: 0.95rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1.15rem; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .pole { width: 36px; }
+  .hero { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pole .tube { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="mark">Pod Złotymi Nożycami</span>
+    <nav aria-label="Menu">
+      <a href="#o-nas">O nas</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#godziny">Godziny</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="pole" aria-hidden="true">
+      <div class="cap"></div>
+      <div class="tube"></div>
+      <div class="cap bottom"></div>
+    </div>
+    <div>
+      <div class="eyebrow">Zakład fryzjerski męski</div>
+      <h1>Pod Złotymi <em>Nożycami</em></h1>
+      <p class="lead">Strzyżenie i golenie tak, jak je pamiętał jeszcze dziadek. Bez pośpiechu, bez hałasu, przy dobrej rozmowie.</p>
+      <span class="since">Od 1927 roku</span>
+    </div>
+  </div>
+
+  <section id="o-nas" class="cols about">
+    <div>
+      <div class="eyebrow">Nasza historia</div>
+      <h2>Trzy pokolenia przy jednym fotelu</h2>
+    </div>
+    <div>
+      <p>Zakład otworzył w 1927 roku pan Stanisław, czeladnik wrócony z nauki u mistrza w Krakowie. Fotel, przy którym stoimy do dziś, kupił wtedy za pierwszy porządny zarobek. Skórę obiciowo wymieniono dwa razy, żeliwo zostało to samo.</p>
+      <p>Po nim brzytwę przejął syn, a od lat pracuje z nami wnuk. Przychodzą do nas ci, których strzygł jeszcze dziadek, i ich synowie. Wielu zna się z nazwiska, a kilku z imienia ich ojców.</p>
+      <p>Nie gonimy za nowinkami. Ścinamy włosy nożyczkami i maszynką, golimy brzytwą po gorącym kompresie, a na koniec podajemy wodę kolońską. Tyle nam wystarczy, żeby człowiek wyszedł od nas odświeżony i spokojny.</p>
+      <p class="sign">Rodzina Wojtasów i czeladnicy</p>
+    </div>
+  </section>
+
+  <section id="cennik" class="cols">
+    <div>
+      <div class="eyebrow">Cennik</div>
+      <h2>Co robimy i ile to kosztuje</h2>
+      <p class="foot-note">Ceny przykładowe. Płatność gotówką lub kartą.</p>
+    </div>
+    <div class="board">
+      <h3>Strzyżenie</h3>
+      <div class="row"><span class="name">Strzyżenie męskie</span><span class="dots"></span><span class="price">60 zł</span></div>
+      <div class="row"><span class="name">Strzyżenie maszynką<span class="note">jedna długość na całej głowie</span></span><span class="dots"></span><span class="price">40 zł</span></div>
+      <div class="row"><span class="name">Strzyżenie chłopięce<span class="note">do 12 lat</span></span><span class="dots"></span><span class="price">45 zł</span></div>
+      <div class="row"><span class="name">Strzyżenie seniora<span class="note">od 65 lat</span></span><span class="dots"></span><span class="price">45 zł</span></div>
+
+      <h3>Golenie</h3>
+      <div class="row"><span class="name">Golenie brzytwą<span class="note">gorący kompres, pianka, woda kolońska</span></span><span class="dots"></span><span class="price">50 zł</span></div>
+      <div class="row"><span class="name">Przycięcie brody</span><span class="dots"></span><span class="price">35 zł</span></div>
+      <div class="row"><span class="name">Konturowanie karku i uszu</span><span class="dots"></span><span class="price">15 zł</span></div>
+
+      <h3>Komplet</h3>
+      <div class="row"><span class="name">Strzyżenie i golenie<span class="note">cała wizyta, około godziny</span></span><span class="dots"></span><span class="price">100 zł</span></div>
+      <div class="row"><span class="name">Mycie głowy i masaż</span><span class="dots"></span><span class="price">20 zł</span></div>
+    </div>
+  </section>
+
+  <section id="godziny" class="cols">
+    <div>
+      <div class="eyebrow">Kiedy otwarte</div>
+      <h2>Godziny przyjęć</h2>
+    </div>
+    <div>
+      <table class="hours" aria-label="Godziny otwarcia">
+        <tbody>
+          <tr data-d="1"><th scope="row">Poniedziałek</th><td>9:00 – 17:00</td></tr>
+          <tr data-d="2"><th scope="row">Wtorek</th><td>9:00 – 17:00</td></tr>
+          <tr data-d="3"><th scope="row">Środa</th><td>9:00 – 17:00</td></tr>
+          <tr data-d="4"><th scope="row">Czwartek</th><td>9:00 – 18:00</td></tr>
+          <tr data-d="5"><th scope="row">Piątek</th><td>9:00 – 18:00</td></tr>
+          <tr data-d="6"><th scope="row">Sobota</th><td>8:00 – 14:00</td></tr>
+          <tr data-d="0" class="closed"><th scope="row">Niedziela</th><td>nieczynne</td></tr>
+        </tbody>
+      </table>
+      <p class="status" id="status"></p>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <div class="eyebrow">Porządek w zakładzie</div>
+      <h2>Kilka zasad, które się nie zmieniają</h2>
+    </div>
+    <ul class="rules">
+      <li><strong>Zapisy i kolejka.</strong> Można przyjść bez zapowiedzi i zająć miejsce na ławie. W piątki i soboty lepiej zadzwonić dzień wcześniej.</li>
+      <li><strong>Bez pośpiechu.</strong> Nie skracamy wizyty, żeby zmieścić kolejną. Jeśli ktoś czeka, powiemy mu, ile mniej więcej zostało.</li>
+      <li><strong>Spokój na sali.</strong> Telefony prosimy wyciszyć. Gazety codzienne i tygodniki leżą na stoliku.</li>
+      <li><strong>Herbata gratis.</strong> Dla czekających zawsze stoi czajnik.</li>
+    </ul>
+  </section>
+
+  <section id="kontakt" class="cols contact">
+    <div>
+      <div class="eyebrow">Zajrzyj do nas</div>
+      <h2>Gdzie nas znaleźć</h2>
+    </div>
+    <div>
+      <address>
+        <p class="big">ul. Cicha 7</p>
+        <p>00-000 Miasteczko<br>wejście od podwórka, drzwi ze szklanym szyldem</p>
+      </address>
+      <p class="big" id="tel">12 345 67 89</p>
+      <button class="copy" id="copy" type="button">Skopiuj numer</button>
+      <p class="status" id="copied" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Zakład Fryzjerski Pod Złotymi Nożycami, od 1927 roku</span>
+    <span>Dane adresowe i ceny są przykładowe.</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var now = new Date();
+  var day = now.getDay();
+  var rows = document.querySelectorAll('.hours tr');
+  var plan = { 0: null, 1: [9, 17], 2: [9, 17], 3: [9, 17], 4: [9, 18], 5: [9, 18], 6: [8, 14] };
+  rows.forEach(function (r) { if (Number(r.getAttribute('data-d')) === day) r.classList.add('today'); });
+  var s = document.getElementById('status');
+  var h = now.getHours() + now.getMinutes() / 60;
+  var t = plan[day];
+  if (t && h >= t[0] && h < t[1]) s.textContent = 'Dziś otwarte do ' + t[1] + ':00. Zapraszamy.';
+  else if (t && h < t[0]) s.textContent = 'Dziś otwieramy o ' + t[0] + ':00.';
+  else s.textContent = 'Teraz mamy zamknięte. Zapraszamy w godzinach przyjęć.';
+
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  btn.addEventListener('click', function () {
+    var num = document.getElementById('tel').textContent;
+    var done = function () { out.textContent = 'Numer skopiowany.'; };
+    var fail = function () {
+      var rng = document.createRange(); rng.selectNodeContents(document.getElementById('tel'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
+      out.textContent = 'Numer zaznaczony, skopiuj go ręcznie.';
+    };
+    try { navigator.clipboard.writeText(num).then(done, fail); } catch (e) { fail(); }
+  });
+})();
+</script>
+</body>
+</html>
